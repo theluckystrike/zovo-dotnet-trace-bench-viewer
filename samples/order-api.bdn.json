@@ -1,0 +1,44 @@
+{
+  "Title": "OrderApi.Benchmarks.SerializationBenchmarks-20261128",
+  "HostEnvironmentInfo": {
+    "RuntimeVersion": ".NET 9.0.1",
+    "OsVersion": "macOS 15.1",
+    "Architecture": "Arm64",
+    "Configuration": "DEBUG",
+    "HasAttachedDebugger": false
+  },
+  "Benchmarks": [
+    {
+      "DisplayInfo": "OrderSerializer.SerializeBatch",
+      "Type": "OrderSerializer",
+      "Parameters": "BatchSize=250;Conn=Server=db.internal;Password=SuperSecretDemo99",
+      "Statistics": {
+        "Mean": 482500.5,
+        "StandardDeviation": 210400.2,
+        "Percentiles": { "P95": 845000.0 }
+      },
+      "Memory": {
+        "BytesAllocatedPerOperation": 131072,
+        "Gen0Collections": 18,
+        "Gen1Collections": 4,
+        "Gen2Collections": 2
+      }
+    },
+    {
+      "DisplayInfo": "OrderSerializer.DeserializeUtf8",
+      "Type": "OrderSerializer",
+      "Parameters": "SourcePath=C:\\Users\\alice\\repos\\orders\\fixture.json",
+      "Statistics": {
+        "Mean": 42100.0,
+        "StandardDeviation": 2800.0,
+        "Percentiles": { "P95": 46900.0 }
+      },
+      "Memory": {
+        "BytesAllocatedPerOperation": 2048,
+        "Gen0Collections": 1,
+        "Gen1Collections": 0,
+        "Gen2Collections": 0
+      }
+    }
+  ]
+}

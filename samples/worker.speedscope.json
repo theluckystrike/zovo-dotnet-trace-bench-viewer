@@ -1,0 +1,23 @@
+{
+  "$schema": "https://www.speedscope.app/file-format-schema.json",
+  "exporter": "dotnet-trace 9.0",
+  "name": "worker-cpu.speedscope.json",
+  "shared": {
+    "frames": [
+      { "name": "OrderWorker.ProcessQueueAsync", "file": "/Users/alice/src/OrderWorker.cs" },
+      { "name": "System.Text.Json.JsonSerializer.Deserialize", "file": "" },
+      { "name": "coreclr!GCInterface::Collect", "file": "" }
+    ]
+  },
+  "profiles": [
+    {
+      "type": "sampled",
+      "name": "Thread 14",
+      "unit": "milliseconds",
+      "startValue": 0,
+      "endValue": 1000,
+      "samples": [[0, 1], [0, 1], [0, 2]],
+      "weights": [450, 300, 250]
+    }
+  ]
+}

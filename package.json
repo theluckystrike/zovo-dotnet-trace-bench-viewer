@@ -1,0 +1,289 @@
+{
+  "name": "zovo-dotnet-trace-bench-viewer",
+  "displayName": ".NET Trace & Bench Viewer",
+  "description": "Inspect BenchmarkDotNet JSON, dotnet-trace .speedscope.json and .gcdump.json offline: GC allocation spikes, hot frames, path leaks and secrets.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-dotnet-trace-bench-viewer"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-dotnet-trace-bench-viewer/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-dotnet-trace-bench-viewer#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "dotnet",
+    "csharp",
+    "benchmarkdotnet",
+    "dotnet-trace",
+    "speedscope",
+    "gcdump",
+    "profiler",
+    "performance",
+    "clr",
+    "offline"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-dotnettrace.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-dotnettrace.viewer",
+        "displayName": ".NET Trace & Bench Viewer",
+        "selector": [
+          { "filenamePattern": "*.speedscope.json" },
+          { "filenamePattern": "*.bdn.json" },
+          { "filenamePattern": "*-report-full.json" },
+          { "filenamePattern": "*.gcdump.json" },
+          { "filenamePattern": "*.nettrace.json" },
+          { "filenamePattern": "*.dotnet-counters.json" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoDotnetTrace.openWith",
+        "title": "Open in .NET Trace & Bench Viewer",
+        "category": ".NET Trace & Bench Viewer",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "zovoDotnetTrace.openSample",
+        "title": "Open the Sample .bdn.json",
+        "category": ".NET Trace & Bench Viewer"
+      },
+      {
+        "command": "zovoDotnetTrace.openWalkthrough",
+        "title": "Get Started",
+        "category": ".NET Trace & Bench Viewer"
+      },
+      {
+        "command": "zovoDotnetTrace.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": ".NET Trace & Bench Viewer"
+      },
+      {
+        "command": "zovoDotnetTrace.supportDeveloper",
+        "title": "Support the developer",
+        "category": ".NET Trace & Bench Viewer"
+      },
+      {
+        "command": "zovoDotnetTrace.auditDotnetTrace",
+        "title": "Audit .NET trace or benchmark (Pro, 1 free try)",
+        "category": ".NET Trace & Bench Viewer"
+      },
+      {
+        "command": "zovoDotnetTrace.diffDotnetTrace",
+        "title": "Compare two .NET traces (Pro, 1 free try)",
+        "category": ".NET Trace & Bench Viewer"
+      },
+      {
+        "command": "zovoDotnetTrace.exportDotnetTraceInventory",
+        "title": "Export .NET trace inventory (Pro, 1 free try)",
+        "category": ".NET Trace & Bench Viewer"
+      },
+      {
+        "command": "zovoDotnetTrace.zovoPro.auditDotnetTrace",
+        "title": "Zovo Pro: Audit .NET trace or benchmark"
+      },
+      {
+        "command": "zovoDotnetTrace.zovoPro.diffDotnetTrace",
+        "title": "Zovo Pro: Compare two .NET traces"
+      },
+      {
+        "command": "zovoDotnetTrace.zovoPro.exportDotnetTraceInventory",
+        "title": "Zovo Pro: Export .NET trace inventory"
+      },
+      {
+        "command": "zovoDotnetTrace.zovoTitle.auditDotnetTrace",
+        "title": "Zovo Pro: Audit .NET trace or benchmark"
+      },
+      {
+        "command": "zovoDotnetTrace.zovoTitle.diffDotnetTrace",
+        "title": "Zovo Pro: Compare two .NET traces"
+      },
+      {
+        "command": "zovoDotnetTrace.zovoTitle.exportDotnetTraceInventory",
+        "title": "Zovo Pro: Export .NET trace inventory"
+      },
+      {
+        "command": "zovoDotnetTrace.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDotnetTrace.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDotnetTrace.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDotnetTrace.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDotnetTrace.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDotnetTrace.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDotnetTrace.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoDotnetTrace.zovoTitle.auditDotnetTrace",
+          "when": "activeCustomEditorId == 'zovo-dotnettrace.viewer' && config.zovoDotnetTrace.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoDotnetTrace.zovoTitle.diffDotnetTrace",
+          "when": "activeCustomEditorId == 'zovo-dotnettrace.viewer' && config.zovoDotnetTrace.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoDotnetTrace.zovoTitle.exportDotnetTraceInventory",
+          "when": "activeCustomEditorId == 'zovo-dotnettrace.viewer' && config.zovoDotnetTrace.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoDotnetTrace.openWith",
+          "when": "resourceFilename =~ /(\\.(speedscope|bdn|gcdump|nettrace|dotnet-counters)\\.json|-report-full\\.json)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoDotnetTrace.zovoPro.auditDotnetTrace",
+          "when": "resourceFilename =~ /(\\.(speedscope|bdn|gcdump|nettrace|dotnet-counters)\\.json|-report-full\\.json)$/i && !explorerResourceIsFolder && config.zovoDotnetTrace.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoDotnetTrace.zovoPro.diffDotnetTrace",
+          "when": "resourceFilename =~ /(\\.(speedscope|bdn|gcdump|nettrace|dotnet-counters)\\.json|-report-full\\.json)$/i && !explorerResourceIsFolder && config.zovoDotnetTrace.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoDotnetTrace.zovoPro.exportDotnetTraceInventory",
+          "when": "resourceFilename =~ /(\\.(speedscope|bdn|gcdump|nettrace|dotnet-counters)\\.json|-report-full\\.json)$/i && !explorerResourceIsFolder && config.zovoDotnetTrace.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoDotnetTrace.auditDotnetTrace", "when": "config.zovoDotnetTrace.showProTools" },
+        { "command": "zovoDotnetTrace.diffDotnetTrace", "when": "config.zovoDotnetTrace.showProTools" },
+        { "command": "zovoDotnetTrace.exportDotnetTraceInventory", "when": "config.zovoDotnetTrace.showProTools" },
+        { "command": "zovoDotnetTrace.zovoPro.auditDotnetTrace", "when": "false" },
+        { "command": "zovoDotnetTrace.zovoPro.diffDotnetTrace", "when": "false" },
+        { "command": "zovoDotnetTrace.zovoPro.exportDotnetTraceInventory", "when": "false" },
+        { "command": "zovoDotnetTrace.zovoTitle.auditDotnetTrace", "when": "false" },
+        { "command": "zovoDotnetTrace.zovoTitle.diffDotnetTrace", "when": "false" },
+        { "command": "zovoDotnetTrace.zovoTitle.exportDotnetTraceInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": ".NET Trace & Bench Viewer",
+      "properties": {
+        "zovoDotnetTrace.maxFileMB": {
+          "type": "number",
+          "default": 64,
+          "minimum": 1,
+          "maximum": 512,
+          "description": ".NET trace, speedscope and BenchmarkDotNet files up to this size open in .NET Trace & Bench Viewer."
+        },
+        "zovoDotnetTrace.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed benchmarks, hot frames, counters and findings shown on one page."
+        },
+        "zovoDotnetTrace.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (audit, diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoDotnetTrace.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 .NET trace or benchmark files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoDotnetTrace.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.dotnettrace.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoDotnetTrace.start",
+        "title": "Get started with .NET Trace & Bench Viewer",
+        "description": "Inspect BenchmarkDotNet JSON, .speedscope.json and .gcdump.json files offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a .NET trace or benchmark report",
+            "description": "Click any .bdn.json, -report-full.json, .speedscope.json or .gcdump.json file in the Explorer, or run Open in .NET Trace & Bench Viewer.\n[Open the sample .bdn.json](command:zovoDotnetTrace.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A BenchmarkDotNet report open in .NET Trace & Bench Viewer showing mean latency, GC allocations, host environment and findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoDotnetTrace.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
